@@ -79,7 +79,7 @@ clang++ -O3 -std=c++17 verify_k6_ge6_bell6.cpp -o verify_k6_ge6_bell6 && ./verif
 - `verify_k6_ge9_bell6.cpp`: standalone zero-float C++17 verifier for the `5` `OrbitCert` base bounds at `Q = 9` (`13,186,880` configs, `0.06s`).
 - `Erdos7K6Bridge7.lean`: standalone core Lean 4 v4.37.1 certificate wrapper for `Q = 6, 7, 8` (`p_i = 7, 8, 9`, `0` axioms), paired with `verify_k6_ge6_bell6.cpp`.
 - `verify_k6_ge6_bell6.cpp`: standalone zero-float C++17 verifier for the `15` `(Q, orbit)` single-line-pair bridge bounds at `Q = 6, 7, 8` (`2.54s`).
-- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`, `PROOF_NOTE_K5.md`, `PROOF_NOTE_K6.md`, `PROOF_NOTE_K6_3D.md`, `PROOF_NOTE_K6_EXACT.md`, `PROOF_NOTE_K6_SHARP.md`, `PROOF_NOTE_K6_UNCOND19.md`, `PROOF_NOTE_K6_UNCOND17.md`, `PROOF_NOTE_K6_UNCOND13.md`, `PROOF_NOTE_K6_UNCOND11.md`, `PROOF_NOTE_K6_BRIDGE7.md`, `PHASE_TRANSITION_3QRST.md`: concise proof summaries and transition notes.
+- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`, `PROOF_NOTE_K5.md`, `PROOF_NOTE_K6.md`, `PROOF_NOTE_K6_3D.md`, `PROOF_NOTE_K6_EXACT.md`, `PROOF_NOTE_K6_SHARP.md`, `PROOF_NOTE_K6_UNCOND19.md`, `PROOF_NOTE_K6_UNCOND17.md`, `PROOF_NOTE_K6_UNCOND13.md`, `PROOF_NOTE_K6_UNCOND11.md`, `PROOF_NOTE_K6_BRIDGE7.md`, `PHASE_TRANSITION_3QRST.md`, `PHASE_TRANSITION_5PQRSTU.md`: concise proof summaries and transition notes.
 - `SHA256SUMS.txt`: SHA-256 checksums for all files.
 - `LICENSE`: MIT license.
 
