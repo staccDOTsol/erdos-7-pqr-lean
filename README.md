@@ -26,8 +26,9 @@ These three theorems completely determine `u(M)` for **every squarefree odd inte
 - **`Erdos7Pqrst.lean`** (`k = 5`, `p0..p4 >= 5`, `q_i = p_i - 1 >= 4`): `petersen_g_bound`, `plane_neg_imp_shape`, `plane_sum_g_nonneg` (Petersen-graph pure-integer charging and two-line pigeonhole conflict-plane positivity, proving exact `u(p0*p1*p2*p3*p4) = prod(q_i) - sum_{|B| >= 2} prod_{l notin B}(q_l) + 3 * sum(q_i) + 10` together with `Erdos7CyclicK.lean` and `PROOF_NOTE_K5.md`).
 - **`Erdos7K6.lean`** (`k = 6`, `KG(6,2)` charging pillars): `disjMask_exact`, `trisList_exact`, `kg62_off_plane_ge`, `kg62_no_line_shapes` (exact `15`-vertex `KG(6,2)` disjointness table, `15` disjoint `(2,2,2)` triples, off-plane bounds `g6 = 3 / 2`, and all `1,024` no-line local shapes on a 3D conflict space `P_e`).
 - **`Erdos7Pqrstu.lean`** (`k = 6`, unconditional 3D-conflict-obligation theorem, zero brute-force enumeration): `no_3d_conflict_deg3_le1`, `matching_s_eq_zero`, `no_3d_conflict_s_nonneg`, `s_neg_imp_3d_conflict` (proving for all box sizes `q_0..q_5` that every negative-excess point `s(F) < 0` in `k = 6` must lie on a 3D conflict space `|A u B| = 3`, ruling out 1D `(3,3)` and 2D `(2,3)/(3,3)` conflicts alone).
+- **`Erdos7K6Exact.lean`** (`k = 6`, unconditional exact formula for all `p_0..p_5 >= 177`, `q_i = p_i - 1 >= 176`): `k6_one_axis_s_nonneg`, `k6_good_point_ratio`, `k6_triv_lower_s`, `k6_3d_space_charging_ge176`, `k6_exact_charging_primes_ge177` (proving `N_good >= 230 * N_bad` on every 3D conflict space `P_e`, giving `u(p0*p1*p2*p3*p4*p5) = cyclic_IE(q0..q5)` together with `Erdos7CyclicK.lean`, `Erdos7Pqrstu.lean`, and `PROOF_NOTE_K6_EXACT.md`).
 
-**Scope note:** The first three Lean files formalize the exact 3D/4D CRT box formulas directly; `Erdos7CyclicK.lean` formalizes the general-`k` range bound and intersection dichotomy; `Erdos7Pqrst.lean` formalizes the three core Petersen-graph and conflict-plane positivity pillars for `k = 5, p_i >= 5` (the 5D CRT bijection, `25`-pair baseline identity, degree-1 reduction, and double-counting sum live in `PROOF_NOTE_K5.md`); `Erdos7K6.lean` formalizes the four exact `KG(6,2)` bitmask, off-plane, and `1,024`-shape charging lemmas (note: header line 18 mentions `kg62_g_bound`, which is verified over all `32,768` subgraphs in companion Python rather than Lean); `Erdos7Pqrstu.lean` formalizes the unconditional `k = 6` structural reduction proving every `s(F) < 0` point lies on a 3D conflict space (global charging `Delta_{2,3} >= 0` across all `35` flats remains open). The identification of residues modulo `M` (and each divisor `d > 1` of `M`) with the product box for pairwise coprime factors is the standard Chinese Remainder Theorem bijection.
+**Scope note:** The first three Lean files formalize the exact 3D/4D CRT box formulas directly; `Erdos7CyclicK.lean` formalizes the general-`k` range bound and intersection dichotomy; `Erdos7Pqrst.lean` formalizes the three core Petersen-graph and conflict-plane positivity pillars for `k = 5, p_i >= 5` (the 5D CRT bijection, `25`-pair baseline identity, degree-1 reduction, and double-counting sum live in `PROOF_NOTE_K5.md`); `Erdos7K6.lean` formalizes the four exact `KG(6,2)` bitmask, off-plane, and `1,024`-shape charging lemmas (note: header line 18 mentions `kg62_g_bound`, which is verified over all `32,768` subgraphs in companion Python rather than Lean); `Erdos7Pqrstu.lean` formalizes the unconditional `k = 6` structural reduction proving every `s(F) < 0` point lies on a 3D conflict space; `Erdos7K6Exact.lean` formalizes the four numerical/combinatorial charging pillars closing `u(p0..p5) = cyclic_IE(q0..q5)` for all `p_0..p_5 >= 177` (the 6D CRT bijection, degree-1 reduction, and double-counting sum `Delta_{2,3} >= sum_e sum_{P_e} s/C_3D` live in `PROOF_NOTE_K6_EXACT.md`). The identification of residues modulo `M` (and each divisor `d > 1` of `M`) with the product box for pairwise coprime factors is the standard Chinese Remainder Theorem bijection.
 
 ## Verification
 
@@ -39,11 +40,12 @@ elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7CyclicK.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrst.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7K6.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrstu.lean
+elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7K6Exact.lean
 ```
 
-- All seven exit `0`, `0` errors, `0` warnings.
+- All eight exit `0`, `0` errors, `0` warnings.
 - Zero Mathlib, zero `sorry`, zero `native_decide`.
-- `#print axioms` reports only subsets of `[propext, Classical.choice, Quot.sound]` for all 22 exported theorems.
+- `#print axioms` reports only subsets of `[propext, Classical.choice, Quot.sound]` for all 27 exported theorems.
 
 ## Files
 
@@ -54,7 +56,8 @@ elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrstu.lean
 - `Erdos7Pqrst.lean`: standalone core Lean 4 v4.37.1 Petersen-graph charging and conflict-plane positivity proof for `k = 5`, `p_i >= 5`.
 - `Erdos7K6.lean`: standalone core Lean 4 v4.37.1 `KG(6,2)` charging pillars for `k = 6`, `p_i >= 6`.
 - `Erdos7Pqrstu.lean`: standalone core Lean 4 v4.37.1 unconditional `k = 6` 3D-conflict-obligation theorem.
-- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`, `PROOF_NOTE_K5.md`, `PROOF_NOTE_K6.md`, `PROOF_NOTE_K6_3D.md`, `PHASE_TRANSITION_3QRST.md`: concise proof summaries and transition notes.
+- `Erdos7K6Exact.lean`: standalone core Lean 4 v4.37.1 exact `k = 6` charging proof for all `p_0..p_5 >= 177`.
+- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`, `PROOF_NOTE_K5.md`, `PROOF_NOTE_K6.md`, `PROOF_NOTE_K6_3D.md`, `PROOF_NOTE_K6_EXACT.md`, `PHASE_TRANSITION_3QRST.md`: concise proof summaries and transition notes.
 - `SHA256SUMS.txt`: SHA-256 checksums for all files.
 - `LICENSE`: MIT license.
 
