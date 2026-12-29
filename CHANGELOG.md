@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:24:30Z - Add `Erdos7AllKOpt23.lean` (`O(k * 2^(2k/3))`, `16.7M x` at `k = 36`) + `.github/FUNDING.yml`
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7AllKOpt23.lean` + `PROOF_NOTE_ALL_K_OPT23.md`, applying `two_thirds_union_bound` to the `(r + t)`-element sub-instance (`t_ge_half_r_of_two_thirds`: `K_r(r + t) = 0` whenever `2 * t < r`; `pow2_r_sub1_le_four_pow_t`: `2^(r - 1) <= 4^t`). Proves **`R_opt(k) = k * 2^(2k/3 + 4)`** (`all_k_opt23_bound`, **`O(k * 2^{0.667 k})`, `16,777,216.0x` tighter than `Erdos7AllKExplicitCk` at `k = 36`!**). Also added `.github/FUNDING.yml` and 1-line GitHub Sponsors footer in `README.md`.
+- **Changed files:** `Erdos7AllKOpt23.lean` (new, `362L`, `17,192B`), `PROOF_NOTE_ALL_K_OPT23.md` (new, `26L`, `2,013B`), `.github/FUNDING.yml` (new), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`87/87 OK`). All 39 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `39 -> 40` standalone Lean `4.37.1` files; `227 -> 230` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7AllKOpt23.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `3/3` exported theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `87/87 OK`.
+
 ## 2026-12-29T15:21:15Z - Add `Erdos7AllKTwoThirds.lean` (SUB-`2^k` ALL-`k >= 6`: `R_23(k) = k * 2^(8k/9 + 2)`, `32,768.0x` at `k = 30`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7AllKTwoThirds.lean` + `PROOF_NOTE_ALL_K_TWO_THIRDS.md`, proving the universal `|A cup B| <= 2k/3` lemma (`two_thirds_union_bound`, `no_conflict_above_two_thirds`, eliminating `K_j = 0` for all `j > 2k/3` across every `k >= 6`!) and plugging it into Dimensional-Descent charging to prove **`R_23(k) = k * 2^(8k/9 + 2)`** (`O(k * 2^{0.889 k})`, strictly **SUB-`2^k`** for all `k >= 18`, **`32,768.0x` tighter than `Erdos7AllKExplicitCk` at `k = 30`**!).
