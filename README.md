@@ -27,8 +27,9 @@ These three theorems completely determine `u(M)` for **every squarefree odd inte
 - **`Erdos7K6.lean`** (`k = 6`, `KG(6,2)` charging pillars): `disjMask_exact`, `trisList_exact`, `kg62_off_plane_ge`, `kg62_no_line_shapes` (exact `15`-vertex `KG(6,2)` disjointness table, `15` disjoint `(2,2,2)` triples, off-plane bounds `g6 = 3 / 2`, and all `1,024` no-line local shapes on a 3D conflict space `P_e`).
 - **`Erdos7Pqrstu.lean`** (`k = 6`, unconditional 3D-conflict-obligation theorem, zero brute-force enumeration): `no_3d_conflict_deg3_le1`, `matching_s_eq_zero`, `no_3d_conflict_s_nonneg`, `s_neg_imp_3d_conflict` (proving for all box sizes `q_0..q_5` that every negative-excess point `s(F) < 0` in `k = 6` must lie on a 3D conflict space `|A u B| = 3`, ruling out 1D `(3,3)` and 2D `(2,3)/(3,3)` conflicts alone).
 - **`Erdos7K6Exact.lean`** (`k = 6`, unconditional exact formula for all `p_0..p_5 >= 177`, `q_i = p_i - 1 >= 176`): `k6_one_axis_s_nonneg`, `k6_good_point_ratio`, `k6_triv_lower_s`, `k6_3d_space_charging_ge176`, `k6_exact_charging_primes_ge177` (proving `N_good >= 230 * N_bad` on every 3D conflict space `P_e`, giving `u(p0*p1*p2*p3*p4*p5) = cyclic_IE(q0..q5)` together with `Erdos7CyclicK.lean`, `Erdos7Pqrstu.lean`, and `PROOF_NOTE_K6_EXACT.md`).
+- **`Erdos7K6Sharp.lean`** (`k = 6`, sharp charging bound for all `p_0..p_5 >= 18`, distinct primes `>= 19`, conditional on `4*s + 3*C_3D >= 0` on 3-axis/line points): `kg52_five_s_add_c_nonneg`, `five_s_add_c_peel_step`, `k6_sharp_charging_ge17`, `k6_sharp_charging_primes_ge19` (tightening the `k = 6` threshold nearly `10x` from `p_i >= 177` to `p_i >= 18`, with exact margin `+913` at `(17, 17, 17)`).
 
-**Scope note:** The first three Lean files formalize the exact 3D/4D CRT box formulas directly; `Erdos7CyclicK.lean` formalizes the general-`k` range bound and intersection dichotomy; `Erdos7Pqrst.lean` formalizes the three core Petersen-graph and conflict-plane positivity pillars for `k = 5, p_i >= 5` (the 5D CRT bijection, `25`-pair baseline identity, degree-1 reduction, and double-counting sum live in `PROOF_NOTE_K5.md`); `Erdos7K6.lean` formalizes the four exact `KG(6,2)` bitmask, off-plane, and `1,024`-shape charging lemmas (note: header line 18 mentions `kg62_g_bound`, which is verified over all `32,768` subgraphs in companion Python rather than Lean); `Erdos7Pqrstu.lean` formalizes the unconditional `k = 6` structural reduction proving every `s(F) < 0` point lies on a 3D conflict space; `Erdos7K6Exact.lean` formalizes the four numerical/combinatorial charging pillars closing `u(p0..p5) = cyclic_IE(q0..q5)` for all `p_0..p_5 >= 177` (the 6D CRT bijection, degree-1 reduction, and double-counting sum `Delta_{2,3} >= sum_e sum_{P_e} s/C_3D` live in `PROOF_NOTE_K6_EXACT.md`). The identification of residues modulo `M` (and each divisor `d > 1` of `M`) with the product box for pairwise coprime factors is the standard Chinese Remainder Theorem bijection.
+**Scope note:** The first three Lean files formalize the exact 3D/4D CRT box formulas directly; `Erdos7CyclicK.lean` formalizes the general-`k` range bound and intersection dichotomy; `Erdos7Pqrst.lean` formalizes the three core Petersen-graph and conflict-plane positivity pillars for `k = 5, p_i >= 5` (the 5D CRT bijection, `25`-pair baseline identity, degree-1 reduction, and double-counting sum live in `PROOF_NOTE_K5.md`); `Erdos7K6.lean` formalizes the four exact `KG(6,2)` bitmask, off-plane, and `1,024`-shape charging lemmas (note: header line 18 mentions `kg62_g_bound`, which is verified over all `32,768` subgraphs in companion Python rather than Lean); `Erdos7Pqrstu.lean` formalizes the unconditional `k = 6` structural reduction proving every `s(F) < 0` point lies on a 3D conflict space; `Erdos7K6Exact.lean` formalizes the four numerical/combinatorial charging pillars closing `u(p0..p5) = cyclic_IE(q0..q5)` for all `p_0..p_5 >= 177` (the 6D CRT bijection, degree-1 reduction, and double-counting sum `Delta_{2,3} >= sum_e sum_{P_e} s/C_3D` live in `PROOF_NOTE_K6_EXACT.md`); `Erdos7K6Sharp.lean` formalizes the `KG(5,2)` `5*s + C_3D >= 0` check, degree-`<= 1` peeling step, and sharp `p_i >= 18` (`primes >= 19`) arithmetic bound conditional on `4*s + 3*C_3D >= 0` on 3-axis/line points (verified over `2,000` hill-climbs, not yet exhaustively proved in Lean over all `2^35` subsets). The identification of residues modulo `M` (and each divisor `d > 1` of `M`) with the product box for pairwise coprime factors is the standard Chinese Remainder Theorem bijection.
 
 ## Verification
 
@@ -41,11 +42,12 @@ elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrst.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7K6.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrstu.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7K6Exact.lean
+elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7K6Sharp.lean
 ```
 
-- All eight exit `0`, `0` errors, `0` warnings.
+- All nine exit `0`, `0` errors, `0` warnings.
 - Zero Mathlib, zero `sorry`, zero `native_decide`.
-- `#print axioms` reports only subsets of `[propext, Classical.choice, Quot.sound]` for all 27 exported theorems.
+- `#print axioms` reports only subsets of `[propext, Classical.choice, Quot.sound]` for all 31 exported theorems.
 
 ## Files
 
@@ -57,7 +59,8 @@ elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7K6Exact.lean
 - `Erdos7K6.lean`: standalone core Lean 4 v4.37.1 `KG(6,2)` charging pillars for `k = 6`, `p_i >= 6`.
 - `Erdos7Pqrstu.lean`: standalone core Lean 4 v4.37.1 unconditional `k = 6` 3D-conflict-obligation theorem.
 - `Erdos7K6Exact.lean`: standalone core Lean 4 v4.37.1 exact `k = 6` charging proof for all `p_0..p_5 >= 177`.
-- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`, `PROOF_NOTE_K5.md`, `PROOF_NOTE_K6.md`, `PROOF_NOTE_K6_3D.md`, `PROOF_NOTE_K6_EXACT.md`, `PHASE_TRANSITION_3QRST.md`: concise proof summaries and transition notes.
+- `Erdos7K6Sharp.lean`: standalone core Lean 4 v4.37.1 sharp `k = 6` charging bound for all `p_0..p_5 >= 18` (conditional on `4*s + 3*C_3D >= 0`).
+- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`, `PROOF_NOTE_K5.md`, `PROOF_NOTE_K6.md`, `PROOF_NOTE_K6_3D.md`, `PROOF_NOTE_K6_EXACT.md`, `PROOF_NOTE_K6_SHARP.md`, `PHASE_TRANSITION_3QRST.md`: concise proof summaries and transition notes.
 - `SHA256SUMS.txt`: SHA-256 checksums for all files.
 - `LICENSE`: MIT license.
 
