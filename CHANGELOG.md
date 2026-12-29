@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:51:00Z - Add `Erdos7K8GlobalCert.lean` (formally certifies all `k = 8` `hb1..hb4` & `m_2 = 0` inputs)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K8GlobalCert.lean` + `PROOF_NOTE_K8_GLOBAL_CERT.md`, formally certifying all complement and small-`m_2` inputs of `Erdos7K8Sharp162.lean` / `Erdos7K8Sharp106.lean` (`k8_f5_compl3_ok`, `k8_f4_compl4_m22_ok`, `k8_f3_k5_size2_ok` + `k8_f3_peel_step`, `k8_f2_small_m_le4_ok`, `k8_f2_m5_m6_ok`, `k8_m2_zero_compl4_ok`).
+- **Changed files:** `Erdos7K8GlobalCert.lean` (new, `166L`, `6,407B`), `PROOF_NOTE_K8_GLOBAL_CERT.md` (new, `18L`, `1,507B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`62/62 OK`). All 27 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `27 -> 28` standalone Lean `4.37.1` files; `153 -> 160` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K8GlobalCert.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `7/7` theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `62/62 OK`.
+
 ## 2026-12-29T14:48:00Z - Add `Erdos7K8Sharp106.lean` (`5,118.1x` tighter `k = 8`: `p_i >= 106`, primes `>= 107`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K8Sharp106.lean` + `PROOF_NOTE_K8_SHARP106.md`, applying 2-axis `P_e` `s + C_3 >= 0` (`mult = 2`, vs `36` on line / `>=3`-axis points) to slash `P_e` from `q_i >= 161` to `q_i >= 80` (`p_i >= 81`, margin `+39,156,356`!). Combined with `Q_f` (`q_i >= 105`), **`k = 8` drops to `p_0..p_7 >= 106`** (distinct primes **`>= 107`** -- **`5,118.1x` tighter than `542,522`**)!
