@@ -22,8 +22,9 @@ These three theorems completely determine `u(M)` for **every squarefree odd inte
 - **`Erdos7Pqr.lean`** (`[0, p) x [0, q) x [0, r)`, `p, q, r >= 3`): `erdos7_pqr_lower`, `erdos7_pqr_upper`, `erdos7_pqr_exact_3d`.
 - **`Erdos7Pqrs.lean`** (`[0, p1) x [0, p2) x [0, p3) x [0, p4)`, `p1..p4 >= 4`): `erdos7_pqrs_lower`, `erdos7_pqrs_upper`, `erdos7_pqrs_exact_4d` (mandatory pair excess `>= 3`).
 - **`Erdos7_3qrs.lean`** (`[0, 3) x [0, q) x [0, r) x [0, s)`, `5 <= q <= r <= s`): `erdos7_3qrs_lower`, `erdos7_3qrs_upper`, `erdos7_3qrs_exact_4d` (pigeonhole line excess `>= q + 2`).
+- **`Erdos7CyclicK.lean`** (general `k >= 2`, `p_i >= k`): `cyclicVal_range_bound`, `cyclic_flats_agree_imp_eq` (canonical cyclic-index flat packing: all assigned values lie in `{1, ..., k - 1}`, and distinct flats intersect inside the box iff their index subsets are disjoint).
 
-**Scope note:** All three Lean files formalize the exact 3D/4D CRT box formulas directly. The identification of residues modulo `M` (and each divisor `d > 1` of `M`) with the product box for pairwise coprime factors is the standard Chinese Remainder Theorem bijection.
+**Scope note:** The first three Lean files formalize the exact 3D/4D CRT box formulas directly; `Erdos7CyclicK.lean` formalizes the general-`k` range bound and intersection dichotomy (the CRT lift and `k >= 5` lower bound are separate steps). The identification of residues modulo `M` (and each divisor `d > 1` of `M`) with the product box for pairwise coprime factors is the standard Chinese Remainder Theorem bijection.
 
 ## Verification
 
@@ -31,18 +32,20 @@ These three theorems completely determine `u(M)` for **every squarefree odd inte
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqr.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrs.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7_3qrs.lean
+elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7CyclicK.lean
 ```
 
-- All three exit `0`, `0` errors, `0` warnings.
+- All four exit `0`, `0` errors, `0` warnings.
 - Zero Mathlib, zero `sorry`, zero `native_decide`.
-- `#print axioms` reports only `[propext, Classical.choice, Quot.sound]` for all 9 exported theorems.
+- `#print axioms` reports only `[propext, Classical.choice, Quot.sound]` for all 11 exported theorems.
 
 ## Files
 
 - `Erdos7Pqr.lean`: standalone core Lean 4 v4.37.1 proof for `k = 3`.
 - `Erdos7Pqrs.lean`: standalone core Lean 4 v4.37.1 proof for `k = 4`, `p_i >= 4`.
 - `Erdos7_3qrs.lean`: standalone core Lean 4 v4.37.1 proof for `k = 4`, `p1 = 3`.
-- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`: concise proof summaries.
+- `Erdos7CyclicK.lean`: standalone core Lean 4 v4.37.1 general-`k` cyclic-index flat packing theorem.
+- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`: concise proof summaries.
 - `SHA256SUMS.txt`: SHA-256 checksums for all files.
 - `LICENSE`: MIT license.
 
