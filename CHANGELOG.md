@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:15:00Z - Add `Erdos7K7Exact.lean` (unconditional `k = 7` charging pillars, `p_i >= 163,844`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K7Exact.lean` + `PROOF_NOTE_K7_EXACT.md`, proving the first unconditional `k = 7` charging pillars (`M2_max = 525`, exact `2^11` and `2^4` subset checks with `s >= 1` and `52*s >= 7*C_{3,4}` / `2*s >= C_3`, 3D conflict space `P_e` charging for all `q_i >= 608`, 4D conflict space `Q_f` charging for all `q_i >= 163,843`, combined theorem for all `p_0..p_6 >= 163,844`).
+- **Changed files:** `Erdos7K7Exact.lean` (new, `253L`, `11,343B`), `PROOF_NOTE_K7_EXACT.md` (new, `45L`, `3,797B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`44/44 OK`). All 18 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `18 -> 19` standalone Lean `4.37.1` files; `98 -> 104` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K7Exact.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `6/6` theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `44/44 OK`.
+
 ## 2026-12-29T14:11:00Z - Add `Erdos7BitmaskConflict.lean` (concrete all-`k >= 6` `Nat` bitmasks + `k = 6, 7, 8`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7BitmaskConflict.lean` + `PROOF_NOTE_BITMASK_CONFLICT.md`, instantiating the abstract `(size, disj, unionSize)` interface of `Erdos7GeneralKConflict.lean` on plain `Nat` bitmasks of arbitrary width `k >= 6` (`popk k`, `disjK k`, `unionSizeK k`), and deriving exact concrete corollaries for `k = 6` (`|a u b| = 3`), `k = 7` (`|a u b| in {3, 4}`, strictly strengthening `Erdos7K7Assembly` to all flat sizes `2..7`), and `k = 8` (`3 <= |a u b| <= 5`).
