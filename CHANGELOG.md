@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:11:00Z - Add `Erdos7BitmaskConflict.lean` (concrete all-`k >= 6` `Nat` bitmasks + `k = 6, 7, 8`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7BitmaskConflict.lean` + `PROOF_NOTE_BITMASK_CONFLICT.md`, instantiating the abstract `(size, disj, unionSize)` interface of `Erdos7GeneralKConflict.lean` on plain `Nat` bitmasks of arbitrary width `k >= 6` (`popk k`, `disjK k`, `unionSizeK k`), and deriving exact concrete corollaries for `k = 6` (`|a u b| = 3`), `k = 7` (`|a u b| in {3, 4}`, strictly strengthening `Erdos7K7Assembly` to all flat sizes `2..7`), and `k = 8` (`3 <= |a u b| <= 5`).
+- **Changed files:** `Erdos7BitmaskConflict.lean` (new, `592L`, `26,136B`), `PROOF_NOTE_BITMASK_CONFLICT.md` (new, `37L`, `2,244B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`42/42 OK`). All 17 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `17 -> 18` standalone Lean `4.37.1` files; `94 -> 98` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7BitmaskConflict.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, `0` `decide`; all `4/4` theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `42/42 OK`.
+
 ## 2026-12-29T13:57:00Z - Add `Erdos7GeneralKConflict.lean` (universal all-`k >= 6` theorem)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7GeneralKConflict.lean` + `PROOF_NOTE_GENERAL_K_CONFLICT.md`, proving the universal all-`k >= 6` conflict-obligation theorem via Euler characteristic / link-simplex induction (`s(F) < 0 => exists distinct intersecting A, B in F with |A u B| <= k - 3`). Unifies `k = 6`, `k = 7`, and all `k >= 6`.
