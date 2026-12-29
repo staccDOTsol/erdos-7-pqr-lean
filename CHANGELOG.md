@@ -1,0 +1,27 @@
+# Changelog
+
+All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
+
+## 2026-12-29T13:53:00Z - Add `Erdos7K7Assembly.lean` (end-to-end `k = 7` `F : List Nat` theorem)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K7Assembly.lean` closing the end-to-end top-level `F : List Nat` assembly for `k = 7` 3D/4D-conflict obligation (`k7_no_34_conflict_s_nonneg`, `k7_s_neg_imp_3d_or_4d_conflict`), eliminating the prose-assembly gap noted on `Erdos7K7No34.lean`.
+- **Changed files:** `Erdos7K7Assembly.lean` (new, `887L`, `43,280B`), `README.md`, `CHANGELOG.md` (new), `SHA256SUMS.txt` (`38/38 OK`). All 15 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `15 -> 16` standalone Lean `4.37.1` files; `88 -> 90` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K7Assembly.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, `0` `decide`; both theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `38/38 OK`.
+
+## 2026-12-29 (prior commits on `main`)
+
+- `219c6cf`: Added `Erdos7K7No34.lean` + `PROOF_NOTE_K7_NO34.md` (`k = 7` 3D/4D-conflict-obligation pillars, `13/13` std-3 theorems).
+- `969eb16`: Added `PHASE_TRANSITION_5PQRSTU.md` (exact `p_1 = 5` witness `+ cyclic_IE(q_1, q_2, q_3)`).
+- `4e0e8c7`: Added `Erdos7K6Bridge7.lean` + `verify_k6_ge6_bell6.cpp` + `PROOF_NOTE_K6_BRIDGE7.md` (`Q = 6, 7, 8` / `p_i = 7, 8, 9` bridge).
+- `e42841b`: Added `Erdos7K6Uncond11.lean` + `verify_k6_ge9_bell6.cpp` + `PROOF_NOTE_K6_UNCOND11.md` (`p_i >= 10`, primes `>= 11`).
+- `f447799`: Added `Erdos7K6Uncond13.lean` + `PROOF_NOTE_K6_UNCOND13.md` (unconditional `p_i >= 13`, Lean-only).
+- `0e82e27`: Added `Erdos7K6Uncond17.lean` + `PROOF_NOTE_K6_UNCOND17.md` (unconditional `p_i >= 16`, primes `>= 17`).
+- `8c6de6e`: Added `Erdos7K6Uncond19.lean` + `PROOF_NOTE_K6_UNCOND19.md` (unconditional `p_i >= 19`, exact `2^15 x 10` decomposition over all `2^35` subsets).
+- `64e1cf0`: Added `Erdos7K6Sharp.lean` + `PROOF_NOTE_K6_SHARP.md` (superseded by `Erdos7K6Uncond19.lean`).
+- `95634d6`: Added `Erdos7K6Exact.lean` + `PROOF_NOTE_K6_EXACT.md` (unconditional `p_i >= 177`).
+- `5d2777b`: Added `Erdos7Pqrstu.lean` + `PROOF_NOTE_K6_3D.md` (unconditional `k = 6` 3D-conflict-obligation theorem).
+- `3c95471`: Added `Erdos7K6.lean` + `PROOF_NOTE_K6.md` (`KG(6,2)` charging pillars).
+- `79fa0e5`: Added `PHASE_TRANSITION_3QRST.md`.
+- `7252789`: Added `Erdos7Pqrst.lean` + `PROOF_NOTE_K5.md` (`k = 5, p_i >= 5`).
+- `bbb402e`: Added `Erdos7CyclicK.lean` + `PROOF_NOTE_CYCLIC_K.md` (general-`k` cyclic-index flat packing).
