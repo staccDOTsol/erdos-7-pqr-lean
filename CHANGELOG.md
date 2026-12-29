@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:01:45Z - Add `Erdos7AllKAsymptotic.lean` (universal ALL-`k` closed-form `Q_0(d, b, M)` + `k = 10` `K_7 = 0`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7AllKAsymptotic.lean` + `PROOF_NOTE_ALL_K_ASYMPTOTIC.md`, proving the universal closed-form all-`k` sufficient charging threshold (`pow_add_le_two_mul`, `binom_tail1_le`, `binom_tail2_le`, `all_k_closed_form_charge`: `2*d*b <= R ∧ M*d*(d-1)*b^2 <= R^2 -> M*badGe2 b rs <= prodR rs` for ALL `d >= 2, b, M, R`), plus concrete `k = 10` charging pillars (`K_7 = 0`, eliminating 7D `T_j`, ALL `p_0..p_9 >= 1,191`, distinct primes `>= 1,193`).
+- **Changed files:** `Erdos7AllKAsymptotic.lean` (new, `526L`, `27,072B`), `PROOF_NOTE_ALL_K_ASYMPTOTIC.md` (new, `31L`, `2,475B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`68/68 OK`). All 30 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `30 -> 31` standalone Lean `4.37.1` files; `177 -> 186` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7AllKAsymptotic.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `9/9` theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `68/68 OK`.
+
 ## 2026-12-29T14:59:30Z - Add `Erdos7K9GlobalCert.lean` (formally certifies all `k = 9` `hb_f6..hb_f3` & `m_2 <= 6` inputs)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K9GlobalCert.lean` + `PROOF_NOTE_K9_GLOBAL_CERT.md`, formally certifying the complement and small-`m_2` inputs of `Erdos7K9Sharp.lean` (`k9_f6_compl3_ok`, `k9_f5_compl4_m22_ok`, `k9_f4_k5_size2_ok` + `k9_f4_size3_peel_step` + `k9_f4_size4_step`, 6-variable Cauchy-Schwarz `k9_f3_cs6` + `k9_f3_size2_ge4_ok` + `k9_f3_size2_le3_ok`, and `k9_f2_small_m_le6_ok`).
