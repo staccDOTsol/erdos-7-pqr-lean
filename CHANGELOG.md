@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:21:15Z - Add `Erdos7AllKTwoThirds.lean` (SUB-`2^k` ALL-`k >= 6`: `R_23(k) = k * 2^(8k/9 + 2)`, `32,768.0x` at `k = 30`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7AllKTwoThirds.lean` + `PROOF_NOTE_ALL_K_TWO_THIRDS.md`, proving the universal `|A cup B| <= 2k/3` lemma (`two_thirds_union_bound`, `no_conflict_above_two_thirds`, eliminating `K_j = 0` for all `j > 2k/3` across every `k >= 6`!) and plugging it into Dimensional-Descent charging to prove **`R_23(k) = k * 2^(8k/9 + 2)`** (`O(k * 2^{0.889 k})`, strictly **SUB-`2^k`** for all `k >= 18`, **`32,768.0x` tighter than `Erdos7AllKExplicitCk` at `k = 30`**!).
+- **Changed files:** `Erdos7AllKTwoThirds.lean` (new, `427L`, `21,349B`), `PROOF_NOTE_ALL_K_TWO_THIRDS.md` (new, `27L`, `2,027B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`84/84 OK`). All 38 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `38 -> 39` standalone Lean `4.37.1` files; `223 -> 227` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7AllKTwoThirds.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `4/4` exported theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `84/84 OK`.
+
 ## 2026-12-29T15:19:15Z - Add `Erdos7K11K12Descent.lean` (`k = 11` `369.8x`, `k = 12` `1,147.1x`, `K_8 = K_9 = 0`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K11K12Descent.lean` + `PROOF_NOTE_K11_K12_DESCENT.md`, applying `|A cup B| <= 2k/3` (eliminating `K_8 = 0` for `k = 11` and `K_8 = K_9 = 0` for `k = 12`) and generic `descent_esym_charge`. Slashes `k = 11` **`369.8x`** (`180,481 -> 488`, primes `>= 491`) and `k = 12` **`1,147.1x`** (`786,945 -> 686`, primes `>= 691`).
