@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:58:00Z - Add `Erdos7K9Sharp.lean` (FIRST unconditional `k = 9` sharp charging pillars: `p_i >= 650`, `K_6 = 0`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K9Sharp.lean` + `PROOF_NOTE_K9_SHARP.md`, proving the first unconditional `k = 9` sharp charging pillars (`s(F) + 45*C_3 + 22*C_4 + 8*C_5 >= 0`, `K_6 = 0` eliminating the 6D conflict space `S_h` completely!), 9-variable Cauchy-Schwarz (`k9_cauchy_schwarz_9`, `k9_f2_bound_ge7`), and universal inductive multivariate binomial charging (`multivar_dim_charge`) yielding ALL `p_0..p_8 >= 650` (distinct primes `>= 653`, `24.5x` tighter than naive `M2_max = 7,035` 6D `q_i >= 15,926`).
+- **Changed files:** `Erdos7K9Sharp.lean` (new, `459L`, `22,884B`), `PROOF_NOTE_K9_SHARP.md` (new, `39L`, `2,840B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`64/64 OK`). All 28 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `28 -> 29` standalone Lean `4.37.1` files; `160 -> 168` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K9Sharp.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `8/8` theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `64/64 OK`.
+
 ## 2026-12-29T14:51:00Z - Add `Erdos7K8GlobalCert.lean` (formally certifies all `k = 8` `hb1..hb4` & `m_2 = 0` inputs)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K8GlobalCert.lean` + `PROOF_NOTE_K8_GLOBAL_CERT.md`, formally certifying all complement and small-`m_2` inputs of `Erdos7K8Sharp162.lean` / `Erdos7K8Sharp106.lean` (`k8_f5_compl3_ok`, `k8_f4_compl4_m22_ok`, `k8_f3_k5_size2_ok` + `k8_f3_peel_step`, `k8_f2_small_m_le4_ok`, `k8_f2_m5_m6_ok`, `k8_m2_zero_compl4_ok`).
