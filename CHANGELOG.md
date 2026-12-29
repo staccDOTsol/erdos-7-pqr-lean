@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T13:57:00Z - Add `Erdos7GeneralKConflict.lean` (universal all-`k >= 6` theorem)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7GeneralKConflict.lean` + `PROOF_NOTE_GENERAL_K_CONFLICT.md`, proving the universal all-`k >= 6` conflict-obligation theorem via Euler characteristic / link-simplex induction (`s(F) < 0 => exists distinct intersecting A, B in F with |A u B| <= k - 3`). Unifies `k = 6`, `k = 7`, and all `k >= 6`.
+- **Changed files:** `Erdos7GeneralKConflict.lean` (new, `296L`, `13,924B`), `PROOF_NOTE_GENERAL_K_CONFLICT.md` (new, `35L`, `2,098B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`40/40 OK`). All 16 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `16 -> 17` standalone Lean `4.37.1` files; `90 -> 94` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7GeneralKConflict.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`, `0` `decide`; all `4/4` theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `40/40 OK`.
+
 ## 2026-12-29T13:53:00Z - Add `Erdos7K7Assembly.lean` (end-to-end `k = 7` `F : List Nat` theorem)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K7Assembly.lean` closing the end-to-end top-level `F : List Nat` assembly for `k = 7` 3D/4D-conflict obligation (`k7_no_34_conflict_s_nonneg`, `k7_s_neg_imp_3d_or_4d_conflict`), eliminating the prose-assembly gap noted on `Erdos7K7No34.lean`.
