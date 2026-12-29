@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:26:00Z - Add `Erdos7K7Sharp124.lean` (`1,321.3x` tighter `k = 7`: `p_i >= 124`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp124.lean` + `PROOF_NOTE_K7_SHARP124.md`, sharpening the `F_3` complement-4 bound to `2*d_2 + d_3 <= 2 + 2*C_3 + C_4 + 2*I_{disj(2,2)}` (`2^11 = 2,048` subsets), yielding `2*s(F) + 14*C_3(F) + C_4(F) >= 0` and halving `Q_f`'s bad-point debit to `-1/2` (`ng4d >= 2*nb4d` for all `q_4..q_6 >= 123`, **`p_i >= 124`** -- **`1,321.3x` tighter than `163,844`** and strictly sharper than `Erdos7K6Exact.lean`'s `k = 6` bound `p_i >= 177`).
+- **Changed files:** `Erdos7K7Sharp124.lean` (new, `231L`, `10,249B`), `PROOF_NOTE_K7_SHARP124.md` (new, `32L`, `2,047B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`50/50 OK`). All 21 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `21 -> 22` standalone Lean `4.37.1` files; `120 -> 127` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K7Sharp124.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `7/7` theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `50/50 OK`.
+
 ## 2026-12-29T14:23:00Z - Add `Erdos7K7Sharp210.lean` (`780.2x` tighter `k = 7`: `p_i >= 210`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp210.lean` + `PROOF_NOTE_K7_SHARP210.md`, using the asymmetric global inequality `s(F) + 7 * C_3(F) + 1 * C_4(F) >= 0` with non-overlapping weighted charging (`P_e`: `+1/2` good / `-7` bad; `Q_f`: `+1/4` good via `4 * s >= C_4` / `-1` bad). Slashes the unconditional `k = 7` threshold **`10.6x` further** from `p_i >= 2,228` to **`p_i >= 210`** (**`780.2x` total reduction from `163,844`**; `Q_f`: `2,227 -> 209`, `P_e`: `83`).
