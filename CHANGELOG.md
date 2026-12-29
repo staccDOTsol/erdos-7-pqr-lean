@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:09:45Z - Add `Erdos7K8Sharp96.lean` (BREAKS `k = 8` `p_i < 100`: `p_i >= 96`, `5,651.3x` tighter!)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K8Sharp96.lean` + `PROOF_NOTE_K8_SHARP96.md`, replacing the naive union bound `240*e2_4` on 4D `Q_f` in `Erdos7K8Sharp106.lean` with exact inclusion-exclusion (`badGe2 15 rs = prod q_i - prod (q_i - 15) - sum_i 15 * prod_{j!=i} (q_j - 15)` via `multivar_dim_charge`). Slashes `Q_f` from `q_i >= 105` to **`q_i >= 95` (`p_0..p_7 >= 96`, distinct primes `>= 97`, `5,651.3x` tighter than `542,522`!)**, breaking `p_i < 100` for `k = 8`; `P_e` splits `prodR rs` cleanly between `4*badGe2 7 rs <= prodR rs` and `74*nb3d_line <= prodR rs` at `q_i >= 95`.
+- **Changed files:** `Erdos7K8Sharp96.lean` (new, `488L`, `25,419B`), `PROOF_NOTE_K8_SHARP96.md` (new, `24L`, `2,215B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`74/74 OK`). All 33 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `33 -> 34` standalone Lean `4.37.1` files; `196 -> 199` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K8Sharp96.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `3/3` theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `74/74 OK`.
+
 ## 2026-12-29T15:07:00Z - Add `Erdos7K7Sharp59.lean` (BREAKS `k = 7` `p_i < 60`: `p_i >= 59`, `2,777.0x` tighter!)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp59.lean` + `PROOF_NOTE_K7_SHARP59.md`, replacing the naive union bound on `b_4, b_5, b_6` in `Erdos7K7Sharp65.lean` with exact inclusion-exclusion (`q_4*q_5*q_6 - (q_4-b_4)*(q_5-b_5)*(q_6-b_6)`) and disjoint `(q_l - b_l)` slices for `o_i*o_j` pairs. Drops `Q_f` across all `512` tuples from `Q = 64` to **`Q = 58` (`p_0..p_6 >= 59`, distinct primes `>= 59`, `2,777.0x` tighter than `163,844`!)**; `P_e` closes at `q_i >= 58` with margin `+2,653,914`.
