@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:19:15Z - Add `Erdos7K11K12Descent.lean` (`k = 11` `369.8x`, `k = 12` `1,147.1x`, `K_8 = K_9 = 0`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K11K12Descent.lean` + `PROOF_NOTE_K11_K12_DESCENT.md`, applying `|A cup B| <= 2k/3` (eliminating `K_8 = 0` for `k = 11` and `K_8 = K_9 = 0` for `k = 12`) and generic `descent_esym_charge`. Slashes `k = 11` **`369.8x`** (`180,481 -> 488`, primes `>= 491`) and `k = 12` **`1,147.1x`** (`786,945 -> 686`, primes `>= 691`).
+- **Changed files:** `Erdos7K11K12Descent.lean` (new, `303L`, `12,600B`), `PROOF_NOTE_K11_K12_DESCENT.md` (new, `27L`, `2,100B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`82/82 OK`). All 37 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `37 -> 38` standalone Lean `4.37.1` files; `218 -> 223` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K11K12Descent.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; `k11_exact_K_coeffs` & `k12_exact_K_coeffs` = `0` axioms, remaining exported strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `82/82 OK`.
+
 ## 2026-12-29T15:17:15Z - Add `Erdos7AllKDescent.lean` (exponential `2^(k/6)` ALL-`k >= 6` win: `Q_dd(k) <= k * 2^(4k/3)`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7AllKDescent.lean` + `PROOF_NOTE_ALL_K_DESCENT.md`, proving the universal ALL-`k >= 6` Dimensional-Descent charging bound `R_dd(k) = k * 2^((4k - 5)/3)`, `Q_dd(k) <= k * 2^(4k/3)` (`all_k_descent_bound`, `all_k_descent_beats_explicit`, `esym_le_choose_mul_prodR`, `pow_add_le_two_mul`, `choose_add3_le`, `binom_sum_eq`, `tail3_sum_le`): an exponential `2^(k/6)` improvement over `Erdos7AllKExplicitCk.lean`'s `k * 2^(3k/2 - 1)` for every `k >= 6` and every rank `3 <= r <= k - 3`!
