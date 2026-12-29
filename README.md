@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # erdos-7-pqr-lean
 
 Unconditional proofs and standalone zero-Mathlib **Lean 4 (v4.37.1)** formalizations of exact squarefree covering formulas for Erdos Problem #7 (`u(M)` = minimum number of residues modulo `M` left uncovered after removing one residue class modulo each divisor `d > 1` of `M`).
