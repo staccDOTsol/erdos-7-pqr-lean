@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:35:00Z - Add `Erdos7K7Sharp65.lean` (`2,520.7x` tighter `k = 7`: `p_i >= 65`, primes `>= 67`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp65.lean` + `PROOF_NOTE_K7_SHARP65.md`, tightening 2-axis `P_e` via `k7_pe_2axis_size2_s_add_c3_ok` (`2^10 = 1,024` size-2 graphs on 5 vertices) + `k7_pe_2axis_peel_step` (`s + C_3 >= 0`, `mult = 2`, margin `+5,551,698` at `q_i >= 64`) and closing all `8^3 = 512` `Q_f` axis-multiplicity tuples at `Q = 64` (`k7_qf_all512_b_tuples_ge64_ok`, min coeff `+43`). Combined unconditional `k = 7` threshold: **`p_0..p_6 >= 65`** (distinct primes **`>= 67`**) -- **`2,520.7x` tighter than `163,844`**!
+- **Changed files:** `Erdos7K7Sharp65.lean` (new, `337L`, `15,953B`), `PROOF_NOTE_K7_SHARP65.md` (new, `30L`, `2,316B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`54/54 OK`). All 23 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `23 -> 24` standalone Lean `4.37.1` files; `132 -> 138` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K7Sharp65.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `6/6` theorems strictly subsets of `[propext, Classical.choice, Quot.sound]` (`k7_qf_all512_b_tuples_ge64_ok` = `0` axioms); `SHA256SUMS.txt` `54/54 OK`.
+
 ## 2026-12-29T14:32:00Z - Add `Erdos7K7Sharp84.lean` (`k = 7` breaks `p_i < 100` -> `p_i >= 84`, `1,950.5x`!)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp84.lean` + `PROOF_NOTE_K7_SHARP84.md`, proving `Q_f` 1-flat positivity across all `2^11 * 14 = 28,672` `(H, z)` pairs (`k7_qf_1flat_s_nonneg`) and the exact `2*b_i + o_i <= 14` axis-multiplicity tradeoff across all `8^3 = 512` tuples (`k7_qf_all512_b_tuples_ge83_ok`, `k7_qf_axis_tradeoff_ge83`). Combined with `k7_84_3d_ge83`, **breaks `p_i < 100`** for `k = 7`: ALL pairwise coprime **`p_0..p_6 >= 84`** (distinct primes **`>= 89`**) -- **`1,950.5x` tighter than `163,844`**!
