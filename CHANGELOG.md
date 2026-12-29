@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:48:00Z - Add `Erdos7K8Sharp106.lean` (`5,118.1x` tighter `k = 8`: `p_i >= 106`, primes `>= 107`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K8Sharp106.lean` + `PROOF_NOTE_K8_SHARP106.md`, applying 2-axis `P_e` `s + C_3 >= 0` (`mult = 2`, vs `36` on line / `>=3`-axis points) to slash `P_e` from `q_i >= 161` to `q_i >= 80` (`p_i >= 81`, margin `+39,156,356`!). Combined with `Q_f` (`q_i >= 105`), **`k = 8` drops to `p_0..p_7 >= 106`** (distinct primes **`>= 107`** -- **`5,118.1x` tighter than `542,522`**)!
+- **Changed files:** `Erdos7K8Sharp106.lean` (new, `305L`, `15,500B`), `PROOF_NOTE_K8_SHARP106.md` (new, `23L`, `1,932B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`60/60 OK`). All 26 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `26 -> 27` standalone Lean `4.37.1` files; `150 -> 153` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K8Sharp106.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `3/3` theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `60/60 OK`.
+
 ## 2026-12-29T14:45:00Z - Add `Erdos7K8Sharp162.lean` (`3,348.9x` tighter `k = 8`: `p_i >= 162`, `R_g` eliminated!)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K8Sharp162.lean` + `PROOF_NOTE_K8_SHARP162.md`, proving the exact global inequality `s(F) + 18*C_3(F) + C_4(F) >= 0` (`K_5 = 0`, zero `C_5` cost!) across all `2^210` subsets via 8-variable Cauchy-Schwarz (`k8_cauchy_schwarz_8`, `k8_f2_bound_ge7`, `M_3(2,2,2) >= 4*M_4(2,2,2,2)`) and complement bounds. **Completely eliminates the 5D conflict space `R_g`**, slashing `k = 8` **`3,348.9x`** from `p_i >= 542,522` to **`p_i >= 162`** (distinct primes **`>= 163`**; `P_e`: `1,531 -> 161`, `Q_f`: `3,500 -> 105`)!
