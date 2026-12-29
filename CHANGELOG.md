@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:07:00Z - Add `Erdos7K7Sharp59.lean` (BREAKS `k = 7` `p_i < 60`: `p_i >= 59`, `2,777.0x` tighter!)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp59.lean` + `PROOF_NOTE_K7_SHARP59.md`, replacing the naive union bound on `b_4, b_5, b_6` in `Erdos7K7Sharp65.lean` with exact inclusion-exclusion (`q_4*q_5*q_6 - (q_4-b_4)*(q_5-b_5)*(q_6-b_6)`) and disjoint `(q_l - b_l)` slices for `o_i*o_j` pairs. Drops `Q_f` across all `512` tuples from `Q = 64` to **`Q = 58` (`p_0..p_6 >= 59`, distinct primes `>= 59`, `2,777.0x` tighter than `163,844`!)**; `P_e` closes at `q_i >= 58` with margin `+2,653,914`.
+- **Changed files:** `Erdos7K7Sharp59.lean` (new, `354L`, `17,279B`), `PROOF_NOTE_K7_SHARP59.md` (new, `29L`, `2,267B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`72/72 OK`). All 32 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `32 -> 33` standalone Lean `4.37.1` files; `192 -> 196` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K7Sharp59.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; `k7_qf_all512_b_tuples_ge58_ok` = `0` axioms, remaining `3/4` strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `72/72 OK`.
+
 ## 2026-12-29T15:04:00Z - Add `Erdos7AllKExplicitCk.lean` (explicit ALL-`k >= 6` `Q_0(k) <= k * 2^(3k/2 - 1)` + `k = 11, 12`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7AllKExplicitCk.lean` + `PROOF_NOTE_ALL_K_EXPLICIT_CK.md`, proving the explicit universal all-`k >= 6` charging bound `Q_0(k) = k * 2^(3k/2 - 2) + 2^(k - 3) <= k * 2^(3k/2 - 1)` (`all_k_explicit_Ck_charge`, `all_k_uniform_Q0_le`, `k_le_pow2_sub3`, zero casework, zero `decide`) covering every rank `3 <= r <= k - 3` (`K_r(k) = 2^(k-r) + [r=3]*k`, `M(k,r) <= 2^(k-1)`), plus concrete `k = 11` (`p_i >= 180,481`) and `k = 12` (`p_i >= 786,945`) corollaries.
