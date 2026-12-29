@@ -2,9 +2,15 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:12:30Z - Remove em-dash from `CHANGELOG.md`
+
+- **Summary:** Replaced 1 em-dash with a colon in the `Erdos7K9Descent114.lean` changelog entry so repo-wide typography scrub is clean (`em=0 en=0`).
+- **Changed files:** `CHANGELOG.md`, `SHA256SUMS.txt` (`76/76 OK`).
+- **Verification:** `SCRUB_BAD=[]`, `SHA256SUMS.txt` `76/76 OK`.
+
 ## 2026-12-29T15:12:15Z - Add `Erdos7K9Descent114.lean` (DIMENSIONAL-DESCENT `k = 9`: `p_i >= 114`, `139.7x` tighter!)
 
-- **Summary:** Added standalone zero-Mathlib `Erdos7K9Descent114.lean` + `PROOF_NOTE_K9_DESCENT114.md`, introducing Dimensional-Descent Charging across `k = 6, 7, 8, 9` plus exact binomials `C(5, 3) = 10` and `C(4, 3) = 4` (`k9_exact_K_coeffs`: `K_3 = 45, K_4 = 17, K_5 = 6, K_6 = 0`). Slashes `k = 9` **`5.7x`** from `p_i >= 650` to **`p_0..p_8 >= 114` (distinct primes `>= 127`, `139.7x` tighter than naive 6D `S_h` `15,927`!)** — 5D `R_g`: `q_i >= 113` (`t <= 3` has `K_5 = 0` from `k = 7, 8`), 4D `Q_f`: `q_i >= 71` (`margin +19M`), 3D `P_e`: `q_i >= 40` (`margin +118M`).
+- **Summary:** Added standalone zero-Mathlib `Erdos7K9Descent114.lean` + `PROOF_NOTE_K9_DESCENT114.md`, introducing Dimensional-Descent Charging across `k = 6, 7, 8, 9` plus exact binomials `C(5, 3) = 10` and `C(4, 3) = 4` (`k9_exact_K_coeffs`: `K_3 = 45, K_4 = 17, K_5 = 6, K_6 = 0`). Slashes `k = 9` **`5.7x`** from `p_i >= 650` to **`p_0..p_8 >= 114` (distinct primes `>= 127`, `139.7x` tighter than naive 6D `S_h` `15,927`!)**: 5D `R_g`: `q_i >= 113` (`t <= 3` has `K_5 = 0` from `k = 7, 8`), 4D `Q_f`: `q_i >= 71` (`margin +19M`), 3D `P_e`: `q_i >= 40` (`margin +118M`).
 - **Changed files:** `Erdos7K9Descent114.lean` (new, `236L`, `12,438B`), `PROOF_NOTE_K9_DESCENT114.md` (new, `26L`, `2,555B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`76/76 OK`). All 34 prior `.lean` files and 2 C++17 verifiers untouched.
 - **Metric delta:** `34 -> 35` standalone Lean `4.37.1` files; `199 -> 205` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
 - **Verification:** `lean -DautoImplicit=false Erdos7K9Descent114.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; `k9_exact_K_coeffs` = `0` axioms, remaining `5/6` exported strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `76/76 OK`.
