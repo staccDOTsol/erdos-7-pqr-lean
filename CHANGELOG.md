@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:32:00Z - Add `Erdos7K7Sharp84.lean` (`k = 7` breaks `p_i < 100` -> `p_i >= 84`, `1,950.5x`!)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp84.lean` + `PROOF_NOTE_K7_SHARP84.md`, proving `Q_f` 1-flat positivity across all `2^11 * 14 = 28,672` `(H, z)` pairs (`k7_qf_1flat_s_nonneg`) and the exact `2*b_i + o_i <= 14` axis-multiplicity tradeoff across all `8^3 = 512` tuples (`k7_qf_all512_b_tuples_ge83_ok`, `k7_qf_axis_tradeoff_ge83`). Combined with `k7_84_3d_ge83`, **breaks `p_i < 100`** for `k = 7`: ALL pairwise coprime **`p_0..p_6 >= 84`** (distinct primes **`>= 89`**) -- **`1,950.5x` tighter than `163,844`**!
+- **Changed files:** `Erdos7K7Sharp84.lean` (new, `370L`, `17,766B`), `PROOF_NOTE_K7_SHARP84.md` (new, `32L`, `2,572B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`52/52 OK`). All 22 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `22 -> 23` standalone Lean `4.37.1` files; `127 -> 132` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K7Sharp84.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `5/5` main theorems strictly subsets of `[propext, Classical.choice, Quot.sound]` (`k7_qf_all512_b_tuples_ge83_ok` = `0` axioms); `SHA256SUMS.txt` `52/52 OK`.
+
 ## 2026-12-29T14:26:00Z - Add `Erdos7K7Sharp124.lean` (`1,321.3x` tighter `k = 7`: `p_i >= 124`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp124.lean` + `PROOF_NOTE_K7_SHARP124.md`, sharpening the `F_3` complement-4 bound to `2*d_2 + d_3 <= 2 + 2*C_3 + C_4 + 2*I_{disj(2,2)}` (`2^11 = 2,048` subsets), yielding `2*s(F) + 14*C_3(F) + C_4(F) >= 0` and halving `Q_f`'s bad-point debit to `-1/2` (`ng4d >= 2*nb4d` for all `q_4..q_6 >= 123`, **`p_i >= 124`** -- **`1,321.3x` tighter than `163,844`** and strictly sharper than `Erdos7K6Exact.lean`'s `k = 6` bound `p_i >= 177`).
