@@ -24,8 +24,9 @@ These three theorems completely determine `u(M)` for **every squarefree odd inte
 - **`Erdos7_3qrs.lean`** (`[0, 3) x [0, q) x [0, r) x [0, s)`, `5 <= q <= r <= s`): `erdos7_3qrs_lower`, `erdos7_3qrs_upper`, `erdos7_3qrs_exact_4d` (pigeonhole line excess `>= q + 2`).
 - **`Erdos7CyclicK.lean`** (general `k >= 2`, `p_i >= k`): `cyclicVal_range_bound`, `cyclic_flats_agree_imp_eq` (canonical cyclic-index flat packing: all assigned values lie in `{1, ..., k - 1}`, and distinct flats intersect inside the box iff their index subsets are disjoint).
 - **`Erdos7Pqrst.lean`** (`k = 5`, `p0..p4 >= 5`, `q_i = p_i - 1 >= 4`): `petersen_g_bound`, `plane_neg_imp_shape`, `plane_sum_g_nonneg` (Petersen-graph pure-integer charging and two-line pigeonhole conflict-plane positivity, proving exact `u(p0*p1*p2*p3*p4) = prod(q_i) - sum_{|B| >= 2} prod_{l notin B}(q_l) + 3 * sum(q_i) + 10` together with `Erdos7CyclicK.lean` and `PROOF_NOTE_K5.md`).
+- **`Erdos7K6.lean`** (`k = 6`, `KG(6,2)` charging pillars): `disjMask_exact`, `trisList_exact`, `kg62_off_plane_ge`, `kg62_no_line_shapes` (exact `15`-vertex `KG(6,2)` disjointness table, `15` disjoint `(2,2,2)` triples, off-plane bounds `g6 = 3 / 2`, and all `1,024` no-line local shapes on a 3D conflict space `P_e`).
 
-**Scope note:** The first three Lean files formalize the exact 3D/4D CRT box formulas directly; `Erdos7CyclicK.lean` formalizes the general-`k` range bound and intersection dichotomy; `Erdos7Pqrst.lean` formalizes the three core Petersen-graph and conflict-plane positivity pillars for `k = 5, p_i >= 5` (the 5D CRT bijection, `25`-pair baseline identity, degree-1 reduction, and double-counting sum live in `PROOF_NOTE_K5.md`). The identification of residues modulo `M` (and each divisor `d > 1` of `M`) with the product box for pairwise coprime factors is the standard Chinese Remainder Theorem bijection.
+**Scope note:** The first three Lean files formalize the exact 3D/4D CRT box formulas directly; `Erdos7CyclicK.lean` formalizes the general-`k` range bound and intersection dichotomy; `Erdos7Pqrst.lean` formalizes the three core Petersen-graph and conflict-plane positivity pillars for `k = 5, p_i >= 5` (the 5D CRT bijection, `25`-pair baseline identity, degree-1 reduction, and double-counting sum live in `PROOF_NOTE_K5.md`); `Erdos7K6.lean` formalizes the four exact `KG(6,2)` bitmask, off-plane, and `1,024`-shape charging lemmas (note: header line 18 mentions `kg62_g_bound`, which is verified over all `32,768` subgraphs in companion Python rather than Lean; full universal `k = 6` lower bound also needs the `20` size-3 flats). The identification of residues modulo `M` (and each divisor `d > 1` of `M`) with the product box for pairwise coprime factors is the standard Chinese Remainder Theorem bijection.
 
 ## Verification
 
@@ -35,11 +36,12 @@ elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrs.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7_3qrs.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7CyclicK.lean
 elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrst.lean
+elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7K6.lean
 ```
 
-- All five exit `0`, `0` errors, `0` warnings.
+- All six exit `0`, `0` errors, `0` warnings.
 - Zero Mathlib, zero `sorry`, zero `native_decide`.
-- `#print axioms` reports only `[propext, Classical.choice, Quot.sound]` for all 14 exported theorems.
+- `#print axioms` reports only subsets of `[propext, Classical.choice, Quot.sound]` for all 18 exported theorems.
 
 ## Files
 
@@ -48,7 +50,8 @@ elan run leanprover/lean4:v4.37.1 lean -DautoImplicit=false Erdos7Pqrst.lean
 - `Erdos7_3qrs.lean`: standalone core Lean 4 v4.37.1 proof for `k = 4`, `p1 = 3`.
 - `Erdos7CyclicK.lean`: standalone core Lean 4 v4.37.1 general-`k` cyclic-index flat packing theorem.
 - `Erdos7Pqrst.lean`: standalone core Lean 4 v4.37.1 Petersen-graph charging and conflict-plane positivity proof for `k = 5`, `p_i >= 5`.
-- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`, `PROOF_NOTE_K5.md`: concise proof summaries.
+- `Erdos7K6.lean`: standalone core Lean 4 v4.37.1 `KG(6,2)` charging pillars for `k = 6`, `p_i >= 6`.
+- `PROOF_NOTE.md`, `PROOF_NOTE_K4.md`, `PROOF_NOTE_3QRS.md`, `PROOF_NOTE_CYCLIC_K.md`, `PROOF_NOTE_K5.md`, `PROOF_NOTE_K6.md`, `PHASE_TRANSITION_3QRST.md`: concise proof summaries and transition notes.
 - `SHA256SUMS.txt`: SHA-256 checksums for all files.
 - `LICENSE`: MIT license.
 
