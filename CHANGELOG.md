@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:45:00Z - Add `Erdos7K8Sharp162.lean` (`3,348.9x` tighter `k = 8`: `p_i >= 162`, `R_g` eliminated!)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K8Sharp162.lean` + `PROOF_NOTE_K8_SHARP162.md`, proving the exact global inequality `s(F) + 18*C_3(F) + C_4(F) >= 0` (`K_5 = 0`, zero `C_5` cost!) across all `2^210` subsets via 8-variable Cauchy-Schwarz (`k8_cauchy_schwarz_8`, `k8_f2_bound_ge7`, `M_3(2,2,2) >= 4*M_4(2,2,2,2)`) and complement bounds. **Completely eliminates the 5D conflict space `R_g`**, slashing `k = 8` **`3,348.9x`** from `p_i >= 542,522` to **`p_i >= 162`** (distinct primes **`>= 163`**; `P_e`: `1,531 -> 161`, `Q_f`: `3,500 -> 105`)!
+- **Changed files:** `Erdos7K8Sharp162.lean` (new, `427L`, `21,147B`), `PROOF_NOTE_K8_SHARP162.md` (new, `30L`, `2,331B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`58/58 OK`). All 25 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `25 -> 26` standalone Lean `4.37.1` files; `144 -> 150` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K8Sharp162.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `6/6` theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `58/58 OK`.
+
 ## 2026-12-29T14:40:00Z - Add `Erdos7K8Exact.lean` (FIRST unconditional exact `k = 8` charging pillars, `p_i >= 542,522`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K8Exact.lean` + `PROOF_NOTE_K8_EXACT.md`, proving the first unconditional `k = 8` charging pillars (`M2_max = 2,009`, zero-enumeration 5D good-point ratio `3*s >= C_5` when `C_3 = C_4 = 0`, 3D `P_e` `q_i >= 1,531` via `1524*q <= 1531*(q-7)` ratio bound, 4D `Q_f` `q_i >= 3,500`, 5D `R_g` `q_i >= 542,521`, combined theorem for ALL `p_0..p_7 >= 542,522`).
