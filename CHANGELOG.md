@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:17:15Z - Add `Erdos7AllKDescent.lean` (exponential `2^(k/6)` ALL-`k >= 6` win: `Q_dd(k) <= k * 2^(4k/3)`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7AllKDescent.lean` + `PROOF_NOTE_ALL_K_DESCENT.md`, proving the universal ALL-`k >= 6` Dimensional-Descent charging bound `R_dd(k) = k * 2^((4k - 5)/3)`, `Q_dd(k) <= k * 2^(4k/3)` (`all_k_descent_bound`, `all_k_descent_beats_explicit`, `esym_le_choose_mul_prodR`, `pow_add_le_two_mul`, `choose_add3_le`, `binom_sum_eq`, `tail3_sum_le`): an exponential `2^(k/6)` improvement over `Erdos7AllKExplicitCk.lean`'s `k * 2^(3k/2 - 1)` for every `k >= 6` and every rank `3 <= r <= k - 3`!
+- **Changed files:** `Erdos7AllKDescent.lean` (new, `497L`, `24,387B`), `PROOF_NOTE_ALL_K_DESCENT.md` (new, `30L`, `2,476B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`80/80 OK`). All 36 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `36 -> 37` standalone Lean `4.37.1` files; `211 -> 218` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7AllKDescent.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `7/7` exported theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `80/80 OK`.
+
 ## 2026-12-29T15:14:30Z - Add `Erdos7K10Descent214.lean` (DIMENSIONAL-DESCENT `k = 10`: `p_i >= 214`, `383.4x` tighter!)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K10Descent214.lean` + `PROOF_NOTE_K10_DESCENT214.md`, applying Dimensional-Descent Charging across `k = 6..10` (`k10_exact_K_coeffs`: `K_3 = 103, K_4 = 43, K_5 = 17, K_6 = 2, K_7 = 0`). Slashes `k = 10` **`5.6x`** from `p_i >= 1,191` to **`p_0..p_9 >= 214` (distinct primes `>= 223`, `383.4x` tighter than uniform `82,049`!)**: 6D `S_h`: `q_i >= 213` (`t <= 3` has `K_6 = 0` from `k <= 9`), 5D `R_g`: `q_i >= 158`, 4D `Q_f`: `q_i >= 88`, 3D `P_e`: `q_i >= 47`, 7D `T_j`: eliminated.
