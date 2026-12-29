@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T15:14:30Z - Add `Erdos7K10Descent214.lean` (DIMENSIONAL-DESCENT `k = 10`: `p_i >= 214`, `383.4x` tighter!)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K10Descent214.lean` + `PROOF_NOTE_K10_DESCENT214.md`, applying Dimensional-Descent Charging across `k = 6..10` (`k10_exact_K_coeffs`: `K_3 = 103, K_4 = 43, K_5 = 17, K_6 = 2, K_7 = 0`). Slashes `k = 10` **`5.6x`** from `p_i >= 1,191` to **`p_0..p_9 >= 214` (distinct primes `>= 223`, `383.4x` tighter than uniform `82,049`!)**: 6D `S_h`: `q_i >= 213` (`t <= 3` has `K_6 = 0` from `k <= 9`), 5D `R_g`: `q_i >= 158`, 4D `Q_f`: `q_i >= 88`, 3D `P_e`: `q_i >= 47`, 7D `T_j`: eliminated.
+- **Changed files:** `Erdos7K10Descent214.lean` (new, `260L`, `14,161B`), `PROOF_NOTE_K10_DESCENT214.md` (new, `27L`, `2,400B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`78/78 OK`). All 35 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `35 -> 36` standalone Lean `4.37.1` files; `205 -> 211` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K10Descent214.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; `k10_exact_K_coeffs` = `0` axioms, remaining `5/6` exported strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `78/78 OK`.
+
 ## 2026-12-29T15:12:30Z - Remove em-dash from `CHANGELOG.md`
 
 - **Summary:** Replaced 1 em-dash with a colon in the `Erdos7K9Descent114.lean` changelog entry so repo-wide typography scrub is clean (`em=0 en=0`).
