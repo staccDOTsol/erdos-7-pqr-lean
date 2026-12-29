@@ -2,6 +2,13 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-29T14:40:00Z - Add `Erdos7K8Exact.lean` (FIRST unconditional exact `k = 8` charging pillars, `p_i >= 542,522`)
+
+- **Summary:** Added standalone zero-Mathlib `Erdos7K8Exact.lean` + `PROOF_NOTE_K8_EXACT.md`, proving the first unconditional `k = 8` charging pillars (`M2_max = 2,009`, zero-enumeration 5D good-point ratio `3*s >= C_5` when `C_3 = C_4 = 0`, 3D `P_e` `q_i >= 1,531` via `1524*q <= 1531*(q-7)` ratio bound, 4D `Q_f` `q_i >= 3,500`, 5D `R_g` `q_i >= 542,521`, combined theorem for ALL `p_0..p_7 >= 542,522`).
+- **Changed files:** `Erdos7K8Exact.lean` (new, `416L`, `21,121B`), `PROOF_NOTE_K8_EXACT.md` (new, `35L`, `2,547B`), `README.md`, `CHANGELOG.md`, `SHA256SUMS.txt` (`56/56 OK`). All 24 prior `.lean` files and 2 C++17 verifiers untouched.
+- **Metric delta:** `24 -> 25` standalone Lean `4.37.1` files; `138 -> 144` exported theorems strictly subsets of `[propext, Classical.choice, Quot.sound]`.
+- **Verification:** `lean -DautoImplicit=false Erdos7K8Exact.lean` exits `0`, `0` errors, `0` warnings, `0` `sorry`, `0` `native_decide`; all `6/6` theorems strictly `[propext, Classical.choice, Quot.sound]`; `SHA256SUMS.txt` `56/56 OK`.
+
 ## 2026-12-29T14:35:00Z - Add `Erdos7K7Sharp65.lean` (`2,520.7x` tighter `k = 7`: `p_i >= 65`, primes `>= 67`)
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7K7Sharp65.lean` + `PROOF_NOTE_K7_SHARP65.md`, tightening 2-axis `P_e` via `k7_pe_2axis_size2_s_add_c3_ok` (`2^10 = 1,024` size-2 graphs on 5 vertices) + `k7_pe_2axis_peel_step` (`s + C_3 >= 0`, `mult = 2`, margin `+5,551,698` at `q_i >= 64`) and closing all `8^3 = 512` `Q_f` axis-multiplicity tuples at `Q = 64` (`k7_qf_all512_b_tuples_ge64_ok`, min coeff `+43`). Combined unconditional `k = 7` threshold: **`p_0..p_6 >= 65`** (distinct primes **`>= 67`**) -- **`2,520.7x` tighter than `163,844`**!
