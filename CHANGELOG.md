@@ -199,3 +199,4 @@ All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone cor
 - `79fa0e5`: Added `PHASE_TRANSITION_3QRST.md`.
 - `7252789`: Added `Erdos7Pqrst.lean` + `PROOF_NOTE_K5.md` (`k = 5, p_i >= 5`).
 - `bbb402e`: Added `Erdos7CyclicK.lean` + `PROOF_NOTE_CYCLIC_K.md` (general-`k` cyclic-index flat packing).
+- 2026-12-29: Added GitHub Sponsors banner (one-time or monthly) at top of `README.md` and `.github/FUNDING.yml` (no code/proof files modified).
