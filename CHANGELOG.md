@@ -2,6 +2,12 @@
 
 All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone core Lean 4 `v4.37.1`).
 
+## 2026-12-30 - Bind the Bell(6) certificates to their finite sweeps
+
+- Added a pinned local and CI gate for all Lean sources, exact theorem dependencies, both C++17 programs and checkout integrity.
+- Validated the 203 full partitions, enforced the Q = 9 coefficient tests and added signed universal margins to the equal-axis Q = 6, 7, 8 sweep.
+- Corrected the scope of entries `4e0e8c7` and `e42841b` below. Nine universal margins remain negative. Applying these relaxed bounds to arbitrary coverings requires separate partition, overlap and extension arguments. See the [equal-axis results](PROOF_NOTE_K6_BRIDGE7.md) and [coefficient hypotheses](PROOF_NOTE_K6_UNCOND11.md).
+
 ## 2026-12-29T15:24:30Z - Add `Erdos7AllKOpt23.lean` (`O(k * 2^(2k/3))`, `16.7M x` at `k = 36`) + `.github/FUNDING.yml`
 
 - **Summary:** Added standalone zero-Mathlib `Erdos7AllKOpt23.lean` + `PROOF_NOTE_ALL_K_OPT23.md`, applying `two_thirds_union_bound` to the `(r + t)`-element sub-instance (`t_ge_half_r_of_two_thirds`: `K_r(r + t) = 0` whenever `2 * t < r`; `pow2_r_sub1_le_four_pow_t`: `2^(r - 1) <= 4^t`). Proves **`R_opt(k) = k * 2^(2k/3 + 4)`** (`all_k_opt23_bound`, **`O(k * 2^{0.667 k})`, `16,777,216.0x` tighter than `Erdos7AllKExplicitCk` at `k = 36`!**). Also added `.github/FUNDING.yml` and 1-line GitHub Sponsors footer in `README.md`.
@@ -187,8 +193,8 @@ All notable updates to `erdos-7-pqr-lean` (solo `@staccoverflow`, standalone cor
 
 - `219c6cf`: Added `Erdos7K7No34.lean` + `PROOF_NOTE_K7_NO34.md` (`k = 7` 3D/4D-conflict-obligation pillars, `13/13` std-3 theorems).
 - `969eb16`: Added `PHASE_TRANSITION_5PQRSTU.md` (exact `p_1 = 5` witness `+ cyclic_IE(q_1, q_2, q_3)`).
-- `4e0e8c7`: Added `Erdos7K6Bridge7.lean` + `verify_k6_ge6_bell6.cpp` + `PROOF_NOTE_K6_BRIDGE7.md` (`Q = 6, 7, 8` / `p_i = 7, 8, 9` bridge).
-- `e42841b`: Added `Erdos7K6Uncond11.lean` + `verify_k6_ge9_bell6.cpp` + `PROOF_NOTE_K6_UNCOND11.md` (`p_i >= 10`, primes `>= 11`).
+- `4e0e8c7`: Added `Erdos7K6Bridge7.lean` + `verify_k6_ge6_bell6.cpp` + `PROOF_NOTE_K6_BRIDGE7.md` (single-family calculations at equal `Q = 6, 7, 8`).
+- `e42841b`: Added `Erdos7K6Uncond11.lean` + `verify_k6_ge9_bell6.cpp` + `PROOF_NOTE_K6_UNCOND11.md` (equal `Q = 9` coefficients and affine inequality).
 - `f447799`: Added `Erdos7K6Uncond13.lean` + `PROOF_NOTE_K6_UNCOND13.md` (unconditional `p_i >= 13`, Lean-only).
 - `0e82e27`: Added `Erdos7K6Uncond17.lean` + `PROOF_NOTE_K6_UNCOND17.md` (unconditional `p_i >= 16`, primes `>= 17`).
 - `8c6de6e`: Added `Erdos7K6Uncond19.lean` + `PROOF_NOTE_K6_UNCOND19.md` (unconditional `p_i >= 19`, exact `2^15 x 10` decomposition over all `2^35` subsets).
